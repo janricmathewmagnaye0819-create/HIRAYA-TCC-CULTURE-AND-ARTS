@@ -1,0 +1,625 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HIRAYA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: black;
+            height: 100vh;
+            overflow: hidden;
+            background: #fceabb; 
+            background: -webkit-linear-gradient(to right, #f8b500, #fceabb);
+            background: linear-gradient(to right, #f8b500, #fceabb);
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.1rem 0.1rem;
+            background-image: url('IMAGES/HIRAYA.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: #2f0200;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 10;
+            height: auto;
+        }
+
+            header::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-image: url('IMAGES/HIRAYA.jpg');
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;
+                filter: blur(4px);
+                z-index: -1;
+                pointer-events: none;
+            }
+
+
+        .header-text {
+            -ms-flex: inherit;
+            -webkit-flex: inherit;
+            flex: inherit;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        #logo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            cursor: pointer;    
+            box-shadow: 0 8px 10px rgba(9, 9, 9, 10);
+        }
+
+        #logo-right {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            cursor: default;
+            box-shadow: 0 8px 10px rgba(9, 9, 9, 10);
+        }
+
+        h1 {
+            font-size: xx-large;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif, 'Arial Narrow', Arial, sans-serif;
+            margin: 0 0 0.5rem 0;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: x-large;
+            font-family: 'Times New Roman';
+            margin: 0;
+            text-align: center;
+        }
+
+        .main-content {
+            display: flex;
+            height: calc(100vh - 150px);
+            margin-top: 200px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            margin-left: 1rem; 
+            margin-right: 1rem;
+        }
+
+        .left-column {
+            flex: 0.3;
+            padding: 0.5rem;
+            overflow-y: auto;
+            border-radius: 20px;
+            margin: 0.4rem;
+            border-right: 5px solid #ddd;
+            border: 1px solid #ddd;
+            position: relative;
+        }
+
+            .left-column::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 160%;
+                background-image: url('IMAGES/Tanauan-City-College.jpg');
+                background-size: 100% 100%;
+                background-position: center;
+                background-repeat: no-repeat;
+                filter: blur(5px);
+                z-index: -1;
+                pointer-events: none;
+            }
+
+        .right-column {
+            flex: 1;
+            padding: 0.5rem;
+            overflow-y: auto;
+            border-radius: 20px;
+            margin: 0.4rem;
+            border: 1px solid #ddd;
+            position: relative;
+            background: #fceabb;
+            background: -webkit-linear-gradient(to right, #f8b500, #fceabb); 
+            background: linear-gradient(to right, #f8b500, #fceabb); 
+        }
+
+            .right-column::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 260%;
+                background-image: var(--bg-image, none);
+                background-size: 100% 100%;
+                filter: var(--bg-filter, none);
+                pointer-events: none;
+            }
+
+        .introduction {
+            padding: 0;
+            color: black;
+            border-radius: 0;
+            text-align: center;
+            column-count: 1;
+            column-gap: 1rem;
+            font-family: 'Times New Roman';
+            font-size: large;
+        }
+
+        .categories-header {
+            text-align: center;
+            font-size: xx-large;
+            font-weight: bold;
+            margin: 1rem 0;
+            color: #2f0200;
+        }
+
+        #homepage {
+            transition: opacity 0.2s ease;
+        }
+
+        .section {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            padding: 2rem;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+            cursor: pointer;
+            box-shadow: 0 8px 10px rgba(6, 6, 6, 10);
+        }
+
+            .section img {
+                width: 350px;
+                height: 350px;
+                border-radius: 100%;
+                object-fit: cover;
+                justify-self: center;
+                box-shadow: 0 8px 10px rgba(9, 9, 9, 9);
+                cursor: pointer;
+            }
+
+        .section-text {
+            background-color: rgba(245, 245, 220, 0.8);
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        [data-category="indak"] .section-text {
+            background-color: rgba(204, 85, 0, 0.7);
+            box-shadow: 0 8px 10px rgba(9, 9, 9, 10);
+        }
+
+        [data-category="himig"] .section-text {
+            background-color: rgba(255, 153, 153, 0.7);
+            box-shadow: 0 8px 10px rgba(9, 9, 9, 10);
+        }
+
+        [data-category="misx"] .section-text {
+            background-color: rgba(204, 204, 0, 0.7);
+            box-shadow: 0 8px 10px rgba(9, 9, 9, 10);
+        }
+
+        [data-category="tanghal"] .section-text {
+            background-color: rgba(88, 0, 15, 0.7);
+            box-shadow: 0 8px 10px rgba(9, 9, 9, 10);
+        }
+
+        [data-category="guhit"] .section-text {
+            background-color: rgba(92, 51, 23, 0.7);
+            box-shadow: 0 8px 10px rgba(9, 9, 9, 10);
+        }
+
+        .detail-page {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 1rem;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            display: none;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.5s ease;
+        }
+
+            .detail-page.show {
+                display: block;
+                opacity: 1;
+                transform: translateY(0);
+                box-shadow: 0 8px 10px rgba(9, 9, 9, 10);
+            }
+
+            .detail-page h2 {
+                text-align: center;
+            }
+
+            .detail-page p {
+                text-align: center;
+            }
+
+            .detail-page .description, .detail-page .activities {
+                margin-bottom: 1rem;
+            }
+
+            .detail-page .slideshow {
+                text-align: center;
+                margin: 1rem 0;
+            }
+
+                .detail-page .slideshow img {
+                    width: 100%;
+                    max-width: 600px;
+                    border-radius: 8px;
+                    display: none;
+                    margin: 0 auto;
+                }
+
+                    .detail-page .slideshow img.active {
+                        display: block;
+                    }
+
+        form input, form button {
+            display: block;
+            width: 100%;
+            margin: 0.2rem 0;
+            padding: 0.3rem;
+            font-size: 1rem;
+            border-radius: 5px;
+            border: 3px solid #ccc;
+        }
+
+        form button {
+            background-color: #6a1b9a;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .section {
+                grid-template-columns: 1fr;
+                text-align: center;
+                justify-self: center;
+            }
+
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            #logo {
+                margin-bottom: 1rem;
+            }
+
+            .main-content {
+                flex-direction: column;
+                height: auto;
+                margin-top: 250px;
+                border: none;
+            }
+
+            .left-column, .right-column {
+                flex: none;
+                overflow-y: visible;
+                margin: 0;
+                padding: 1rem;
+                border: none;
+            }
+
+            .introduction {
+                column-count: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-blur"></div>
+    <header>
+        <img src="IMAGES/HIRAYA LOGO.jpg" alt="Hiraya Logo" id="logo" onclick="location.reload();">
+        <div class="header-text">
+            <h1>TCC - HIRAYA CULTURE AND ARTS</h1>
+            <h2>Your Vision Crafted by Dreamers</h2>
+        </div>
+        <img src="IMAGES/Tanauan-City-College.jpg" alt="Another Logo" id="logo-right"> 
+    </header>
+    <div class="main-content">
+        <div class="left-column">
+            <section class="introduction">
+                <p>The name “Hiraya” is derived from the Filipino phrase “Hiraya Manawari,” which means “may your dreams come true.” This reflects the group’s vision of inspiring young dreamers to express their creativity, pursue their artistic passions, and use their talents to bring pride and recognition to the university. Hiraya is a collective of college students who are passionate, talented, and visionary. These students come from different programs and backgrounds but share a common goal — to showcase their artistry and contribute to the growth of TCC’s cultural identity. Hiraya serves as a home for individuals who believe in the power of creativity to connect people, express emotions, and strengthen community spirit.</p>
+                <br><br>
+                <b> DO YOU WANT TO JOIN IN OUR COMMUNITY?</b>
+            </section>
+        </div>
+        <div class="right-column">
+            <h2 class="categories-header">Explore Our Categories</h2>
+            <!-- Homepage Categories -->
+            <div id="homepage">
+                <div class="section" data-category="indak">
+                    <img src="IMAGES/indak.jpg" alt="Indak" />
+                    <div class="section-text">
+                        <h2>💃 Indak (Dance Group)</h2>
+                        <p>This category is composed of dancers who specialize in different styles such as contemporary, modern, hip-hop, and cultural dance.</p>
+                    </div>
+                </div>
+                <div class="section" data-category="himig">
+                    <img src="IMAGES/HIMIG.jpg" alt="Himig" />
+                    <div class="section-text">
+                        <h2>🎤 Himig (Singing Group)</h2>
+                        <p>Himig is for individual singers who use their voices to inspire and entertain.</p>
+                    </div>
+                </div>
+                <div class="section" data-category="misx">
+                    <img src="IMAGES/miisx.jpg" alt="MISX" />
+                    <div class="section-text">
+                        <h2>🎸 MISX (Band Group)</h2>
+                        <p>This category gathers instrumentalists and vocalists who perform as musical bands.</p>
+                    </div>
+                </div>
+                <div class="section" data-category="tanghal">
+                    <img src="IMAGES/TANGHAL.jpg" alt="Tanghal" />
+                    <div class="section-text">
+                        <h2>🎭 Tanghal (Theater and Acting Group)</h2>
+                        <p>Tanghal is dedicated to actors and performers who engage in theatrical arts.</p>
+                    </div>
+                </div>
+                <div class="section" data-category="choir">
+                    <img src="IMAGES/CHOIR.jpg" alt="Choir" />
+                    <div class="section-text">
+                        <h2>🎼 Choir (Choral Group)</h2>
+                        <p>The Choir category focuses on group singing and vocal harmony.</p>
+                    </div>
+                </div>
+                <div class="section" data-category="guhit">
+                    <img src="IMAGES/GUHIT.jpg" alt="Guhit" />
+                    <div class="section-text">
+                        <h2>🎨 Guhit (Visual Arts Group)</h2>
+                        <p>Guhit is for visual artists skilled in drawing, painting, graphic design, and other creative visual forms.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Detail Pages -->
+            <div class="detail-page" id="page-indak">
+                <h2>💃 Indak (Dance Group)</h2>
+                <div class="slideshow">
+                    <img src="IMAGES/INDAK 5.jpg" alt="Indak" class="active" />
+                </div>
+                <div class="description">
+                    <p>This category is composed of dancers who specialize in different styles such as contemporary, modern, hip-hop, and cultural dance. Members of Indak express emotions and stories through movement and rhythm, often performing in school events, competitions, and cultural showcases.</p>
+                    <p>"INDAK MO'Y IPAKITA SA RITMO NG MUSIKA"</p>
+                </div>
+                <div class="activities">
+                    <h3>Recent Activities</h3>
+                    <p>Recent activities include performing at the TCC Cultural Festival, participating in regional dance competitions, and hosting dance workshops for fellow students.</p>
+                </div>
+                <h3>Register for Indak</h3>
+                <form>
+                    <input type="text" placeholder="Name" required />
+                    <input type="text" placeholder="Program" required />
+                    <input type="text" placeholder="Section" required />
+                    <input type="number" placeholder="Age" required />
+                    <input type="date" placeholder="Birthday" required />
+                    <button type="submit">Submit</button>
+                </form>
+            </div>
+            <div class="detail-page" id="page-himig">
+                <h2>🎤 Himig (Singing Group)</h2>
+                <div class="slideshow">
+                    <img src="IMAGES/HIMIG 1.jpg" alt="Himig" class="active" />
+                </div>
+                <div class="description">
+                    <p>Himig is for individual singers who use their voices to inspire and entertain. They represent TCC in singing contests, musical performances, and other events that highlight vocal excellence.</p>
+                    <p>"WHEN HIRAYA MEETS HIMIG DREAMS INTO MUSIC"</p>
+                </div>
+                <div class="activities">
+                    <h3>Recent Activities</h3>
+                    <p>Recent activities include winning first place in the inter-college singing competition, performing at university events, and collaborating on musical productions.</p>
+                </div>
+                <h3>Register for Himig</h3>
+                <form>
+                    <input type="text" placeholder="Name" required />
+                    <input type="text" placeholder="Program" required />
+                    <input type="text" placeholder="Section" required />
+                    <input type="number" placeholder="Age" required />
+                    <input type="date" placeholder="Birthday" required />
+                    <button type="submit">Submit</button>
+                </form>
+            </div>
+            <div class="detail-page" id="page-misx">
+                <h2>🎸 MISX (Band Group)</h2>
+                <div class="slideshow">
+                    <img src="IMAGES/misx 2.jpg" alt="MISX" class="active" />
+                </div>
+                <div class="description">
+                    <p>This category gathers instrumentalists and vocalists who perform as musical bands. They play a wide range of genres — from pop and rock to alternative and acoustic — adding energy and creativity to TCC’s musical scene.</p>
+                    <p>"KEEP ON ROCKING IN THE FREE WORLD"</p>
+                </div>
+                <div class="activities">
+                    <h3>Recent Activities</h3>
+                    <p>Recent activities include performing at the TCC Music Night, participating in band battles, and recording original songs for university promotions.</p>
+                </div>
+                <h3>Register for MISX</h3>
+                <form>
+                    <input type="text" placeholder="Name" required />
+                    <input type="text" placeholder="Program" required />
+                    <input type="text" placeholder="Section" required />
+                    <input type="number" placeholder="Age" required />
+                    <input type="date" placeholder="Birthday" required />
+                    <button type="submit">Submit</button>
+                </form>
+            </div>
+            <div class="detail-page" id="page-tanghal">
+                <h2>🎭 Tanghal (Theater and Acting Group)</h2>
+                <div class="slideshow">
+                    <img src="IMAGES/TANGHAL2.jpg" alt="Tanghal" class="active" />
+                </div>
+                <div class="description">
+                    <p>Tanghal is dedicated to actors and performers who engage in theatrical arts. They produce stage plays, dramatic skits, and performances that reflect real-life stories, culture, and human emotions.</p>
+                    <p>"EVERY PERFORMANCE IS HEARTBEAT WHEN CULTURE BECOMES SPIRIT AND ARTS BECOMES IDENTITY"</p>
+                </div>
+                <div class="activities">
+                    <h3>Recent Activities</h3>
+                    <p>Recent activities include staging a production of a local play, participating in theater festivals, and conducting acting workshops for students.</p>
+                </div>
+                <h3>Register for Tanghal</h3>
+                <form>
+                    <input type="text" placeholder="Name" required />
+                    <input type="text" placeholder="Program" required />
+                    <input type="text" placeholder="Section" required />
+                    <input type="number" placeholder="Age" required />
+                    <input type="date" placeholder="Birthday" required />
+                    <button type="submit">Submit</button>
+                </form>
+            </div>
+            <div class="detail-page" id="page-choir">
+                <h2>🎼 Choir (Choral Group)</h2>
+                <div class="slideshow">
+                    <img src="IMAGES/choir 2.jpg" alt="Choir" class="active" />
+                </div>
+                <div class="description">
+                    <p>The Choir category focuses on group singing and vocal harmony. Members learn proper vocal techniques, teamwork, and musical discipline, often performing in competitions.</p>
+                </div>
+                <div class="activities">
+                    <h3>Recent Activities</h3>
+                    <p>Recent activities include performing at graduation ceremonies, competing in choral competitions, and rehearsing classical and contemporary pieces.</p>
+                </div>
+                <h3>Register for Choir</h3>
+                <form>
+                    <input type="text" placeholder="Name" required />
+                    <input type="text" placeholder="Program" required />
+                    <input type="text" placeholder="Section" required />
+                    <input type="number" placeholder="Age" required />
+                    <input type="date" placeholder="Birthday" required />
+                    <button type="submit">Submit</button>
+                </form>
+            </div>
+                <div class="detail-page" id="page-guhit">
+                    <h2>🎨 Guhit (Visual Arts Group)</h2>
+                    <div class="slideshow">
+                        <img src="IMAGES/GUHIT 2.jpg" alt="Guhit" class="active" />
+                    </div>
+                    <div class="description">
+                        <p>Guhit is for visual artists skilled in drawing, painting, graphic design, and other creative visual forms. Their artworks are displayed in school events, visually representing Hiraya’s spirit of imagination and originality.</p>
+                        <p>"SA BAWAT GUHIT NA MULA SA PUSO MAY BAGONG PAG ASANG MABUBUO"</p>
+                    </div>
+                    <div class="activities">
+                        <h3>Recent Activities</h3>
+                        <p>Recent activities include exhibiting artworks at the TCC Art Fair, designing posters for university events, and hosting art workshops.</p>
+                    </div>
+                    <h3>Register for Guhit</h3>
+                    <form>
+                        <input type="text" placeholder="Name" required />
+                        <input type="text" placeholder="Program" required />
+                        <input type="text" placeholder="Section" required />
+                        <input type="number" placeholder="Age" required />
+                        <input type="date" placeholder="Birthday" required />
+                        <button type="submit">Submit</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <script>
+            const homepage = document.getElementById('homepage');
+            const detailPages = document.querySelectorAll('.detail-page');
+            const backgroundBlur = document.querySelector('.background-blur');
+
+            // Para mag function yung slideshow kuno na gusto ko
+            function startSlideshow(slideshow) {
+                const images = slideshow.querySelectorAll('img');
+                let currentIndex = 0;
+
+                function showNextImage() {
+                    images[currentIndex].classList.remove('active');
+                    currentIndex = (currentIndex + 1) % images.length;
+                    images[currentIndex].classList.add('active');
+                }
+
+                
+                const interval = setInterval(showNextImage, 3000);
+
+                
+                slideshow.dataset.interval = interval;
+            }
+
+            // Dito na titigil yung ka artehan ng slideshow na gusto kez
+            function stopSlideshow(slideshow) {
+                if (slideshow.dataset.interval) {
+                    clearInterval(slideshow.dataset.interval);
+                    delete slideshow.dataset.interval;
+                }
+            }
+
+            document.querySelectorAll('.section').forEach(section => {
+                section.addEventListener('click', () => {
+                    const category = section.getAttribute('data-category');
+                    const imgSrc = section.querySelector('img').src;
+                    const rightColumn = document.querySelector('.right-column');
+                    rightColumn.style.setProperty('--bg-image', `url(${imgSrc})`);
+                    rightColumn.style.setProperty('--bg-filter', 'blur(5px)'); 
+                    backgroundBlur.style.backgroundImage = `url(${imgSrc})`; 
+                    homepage.style.opacity = '0';
+                    setTimeout(() => {
+                        homepage.style.display = 'none';
+                        homepage.style.opacity = '1';
+
+                        detailPages.forEach(page => {
+                            page.classList.remove('show');
+                            const slideshow = page.querySelector('.slideshow');
+                            if (slideshow) stopSlideshow(slideshow);
+                        });
+
+                        document.getElementById(`page-${category}`).classList.add('show');
+                        const shownPage = document.getElementById(`page-${category}`);
+                        const slideshow = shownPage.querySelector('.slideshow');
+                        if (slideshow) startSlideshow(slideshow);
+
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }, 500);
+                });
+            });
+            detailPages.forEach(page => {
+                const form = page.querySelector('form');
+                form.addEventListener('submit', e => {
+                    e.preventDefault();
+                    const rightColumn = document.querySelector('.right-column');
+                    rightColumn.style.setProperty('--bg-image', 'none');
+                    rightColumn.style.setProperty('--bg-filter', 'none'); 
+                    backgroundBlur.style.backgroundImage = "url('IMAGES/Tanauan-City-College.jpg')";
+
+                    page.classList.remove('show');
+                    const slideshow = page.querySelector('.slideshow');
+                    if (slideshow) stopSlideshow(slideshow);
+
+                    setTimeout(() => {
+                        homepage.style.display = 'block';
+                        setTimeout(() => {
+                            homepage.style.opacity = '1';
+                        }, 10);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }, 500);
+                });
+            });
+        </script>
+</body>
+</html>
